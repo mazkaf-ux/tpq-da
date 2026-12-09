@@ -196,7 +196,7 @@
     }
     .role-tab.active { background: var(--primary); color: #FFF; }
     .alert-err { display: none; background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; padding: 10px 12px; border-radius: 8px; font-size: 0.84rem; margin-bottom: 14px; }
-    .demo-box { margin-top: 16px; background: var(--bg-soft); border: 1px dashed #CBD5E1; padding: 12px; border-radius: 10px; font-size: 0.78rem; color: var(--text-muted); }
+    .demo-box { margin-top: 16px; background: var(--bg-soft); border: 1px dashed #CBD5E1; padding: 12px; border-radius: 10px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
 
     .dash-box { display: none; background: #FFF; border-radius: 18px; border: 1px solid var(--border); overflow: hidden; box-shadow: var(--shadow); }
     .dash-header { background: var(--primary); color: #FFF; padding: 20px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
@@ -294,16 +294,16 @@
         <div>
           <span class="hero-pill">Penerimaan Santri Baru Tahun Ajaran 2026/2027</span>
           <h2>TPQ Darul Abror</h2>
-          <p>Membentuk generasi Qur'ani yang fasih membaca Al-Qur'an, tekun beribadah, dan berakhlakul karimah. Dilengkapi portal <strong>LMS Muroja'ah & Game Edukasi</strong> agar santri dapat mengulang pelajaran di rumah dengan menyenangkan.</p>
+          <p>Membentuk generasi Qur'ani yang fasih membaca Al-Qur'an, tekun beribadah, dan berakhlakul karimah. Dilengkapi portal <strong>LMS Muroja'ah & Game Edukasi</strong> khusus per kelas agar santri dapat mengulang pelajaran di rumah.</p>
           <div class="hero-actions">
             <button class="btn btn-accent" onclick="bukaHalaman('psb')">Daftar Santri Baru</button>
-            <button class="btn btn-white" onclick="bukaHalaman('lms')">Buka LMS & Game Belajar</button>
+            <button class="btn btn-white" onclick="bukaHalaman('lms')">Login LMS & Game Belajar</button>
           </div>
         </div>
         <div class="hero-card">
           <h3>Info & Agenda Terbaru</h3>
           <ul>
-            <li>• <strong>Muroja'ah Mandiri di Rumah:</strong> Santri dapat mengulang materi pelajaran hari sebelumnya melalui menu <em>LMS Muroja'ah</em>.</li>
+            <li>• <strong>Materi Khusus Per Kelas:</strong> Santri masuk menggunakan akun masing-masing dan langsung melihat pelajaran & game sesuai kelasnya (Kelas 1–4).</li>
             <li>• <strong>Game Pelajaran Islami:</strong> Tersedia tautan game edukasi interaktif untuk melatih hafalan huruf, tajwid, dan surat pendek.</li>
             <li>• <strong>Pendaftaran Santri Baru:</strong> Terbuka untuk jenjang SD maupun SMP dengan penempatan kelas sesuai kemampuan mengaji.</li>
           </ul>
@@ -323,7 +323,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-num">Muroja'ah</div>
-          <div class="stat-label">Rekap Materi Harian Online</div>
+          <div class="stat-label">Materi Khusus Per Kelas</div>
         </div>
         <div class="stat-box accent-top">
           <div class="stat-num">Game</div>
@@ -343,7 +343,7 @@
             Selamat datang di website resmi <strong>TPQ Darul Abror</strong>. Portal ini kami rancang tidak hanya sebagai pusat informasi dan pendaftaran santri baru, tetapi juga sebagai ruang pendamping belajar di rumah.
           </p>
           <p style="color:var(--text-muted); font-size:0.94rem;">
-            Melalui fitur <strong>LMS Muroja'ah</strong>, santri maupun orang tua dapat melihat kembali materi yang telah dipelajari pada pertemuan sebelumnya sekaligus bermain game edukasi Islami agar proses mengulang pelajaran terasa ringan dan menyenangkan.
+            Melalui fitur <strong>LMS Muroja'ah</strong>, setiap santri dapat masuk ke ruang kelasnya masing-masing untuk mengulang materi pertemuan sebelumnya sekaligus bermain game edukasi Islami.
           </p>
           <p style="margin-top:12px; font-weight:700; color:var(--primary-dark);">Wassalamu’alaikum Warahmatullahi Wabarakatuh.</p>
         </div>
@@ -357,9 +357,7 @@
           <h2>4 Kelas Belajar TPQ Darul Abror</h2>
           <p>Penempatan kelas bersifat dinamis menyesuaikan jenjang sekolah dan kelancaran membaca Al-Qur'an masing-masing santri.</p>
         </div>
-        <div class="grid-4" id="gridKartuKelasBeranda">
-          <!-- Diisi otomatis dari PENGATURAN_TPQ.daftarKelas -->
-        </div>
+        <div class="grid-4" id="gridKartuKelasBeranda"></div>
         <div style="text-align:center; margin-top:28px;">
           <button class="btn btn-primary" onclick="bukaHalaman('program')">Lihat Detail Kelas & Jadwal</button>
         </div>
@@ -418,9 +416,7 @@
         <p>Komposisi santri pada keempat kelas menyesuaikan jenjang sekolah (SD/SMP) dan hasil pemetaan kemampuan mengaji.</p>
       </div>
 
-      <div style="max-width:840px; margin:0 auto 44px;" id="accordionKelasContainer">
-        <!-- Diisi otomatis dari PENGATURAN_TPQ.daftarKelas -->
-      </div>
+      <div style="max-width:840px; margin:0 auto 44px;" id="accordionKelasContainer"></div>
 
       <h3 style="font-size:1.3rem; margin-bottom:16px;">Jadwal Kegiatan Belajar Mengajar (KBM)</h3>
       <div class="table-wrap">
@@ -449,7 +445,7 @@
             <tr>
               <td><strong>Di Rumah (Mandiri)</strong></td>
               <td>Fleksibel</td>
-              <td>Seluruh Santri</td>
+              <td>Sesuai Kelas Santri</td>
               <td>Mengulang pelajaran hari sebelumnya & bermain Game Edukasi di menu <strong>LMS Muroja'ah</strong></td>
             </tr>
           </tbody>
@@ -475,7 +471,7 @@
               <li><strong>Isi Formulir Online:</strong> Lengkapi biodata calon santri dan jenjang sekolah saat ini (SD/SMP).</li>
               <li><strong>Kirim ke WhatsApp Admin:</strong> Data otomatis tersusun ke pesan WhatsApp Admin untuk konfirmasi.</li>
               <li><strong>Pemetaan Kelas (Kelas 1–4):</strong> Calon santri mengikuti sesi perkenalan singkat untuk penempatan kelas yang tepat.</li>
-              <li><strong>Mulai Mengaji:</strong> Santri langsung bergabung di kelas dan dapat mengakses materi muroja'ah online.</li>
+              <li><strong>Aktivasi Akun LMS:</strong> Santri mendapatkan Username dan PIN khusus kelasnya untuk akses materi muroja'ah online.</li>
             </ol>
           </div>
           <div class="card">
@@ -565,14 +561,14 @@
       <div class="section-header">
         <span class="section-badge">Ruang Belajar di Rumah</span>
         <h2>LMS Muroja'ah & Game Pelajaran</h2>
-        <p>Pelajari kembali ringkasan materi pertemuan sebelumnya dan mainkan game edukasi untuk menguji pemahamanmu.</p>
+        <p>Masuk menggunakan akun Anda untuk mengakses catatan pelajaran pertemuan lalu dan game edukasi sesuai kelas.</p>
       </div>
 
-      <!-- FORM LOGIN / AKSES CEPAT -->
+      <!-- FORM LOGIN -->
       <div id="lmsLoginBox" class="login-card">
         <div class="login-top">
           <h3 style="font-size:1.3rem; font-weight:800;">Masuk Ruang Muroja'ah</h3>
-          <p style="font-size:0.84rem; opacity:0.9;">Pilih peran atau langsung masuk menggunakan PIN kelas</p>
+          <p style="font-size:0.84rem; opacity:0.9;">Materi otomatis tampil sesuai kelas yang terdaftar</p>
         </div>
         <div class="login-body">
           <div class="role-tabs">
@@ -585,24 +581,26 @@
 
           <form onsubmit="prosesLoginLMS(event)">
             <div class="form-group">
-              <label id="labelUserLMS">Nama / Kode Kelas (Opsional)</label>
-              <input type="text" id="inputUserLMS" class="form-control" placeholder="Contoh: santri atau DA-001" value="santri" required>
+              <label id="labelUserLMS">Username / NIS Santri</label>
+              <input type="text" id="inputUserLMS" class="form-control" placeholder="Contoh: rayyan atau aisyah" required>
             </div>
             <div class="form-group">
-              <label>PIN Akses Belajar</label>
-              <input type="password" id="inputPinLMS" class="form-control" placeholder="Masukkan PIN (Demo: 123456)" required>
+              <label>PIN Akses</label>
+              <input type="password" id="inputPinLMS" class="form-control" placeholder="Masukkan PIN akun" required>
             </div>
             <button type="submit" id="btnSubmitLMS" class="btn btn-primary" style="width:100%;">Buka Materi & Game Belajar</button>
           </form>
 
           <div style="display:flex; justify-content:space-between; margin-top:14px; font-size:0.82rem;">
             <span style="color:var(--text-muted);">Peran: <strong id="teksPeranAktif">Santri</strong></span>
-            <a id="linkLupaPin" href="#" target="_blank" style="color:var(--accent); font-weight:700; text-decoration:none;">Tanya PIN ke Admin</a>
+            <a id="linkLupaPin" href="#" target="_blank" style="color:var(--accent); font-weight:700; text-decoration:none;">Lupa PIN / Akun?</a>
           </div>
 
           <div class="demo-box">
-            <strong>PIN Akses Santri & Wali:</strong> Ketik <code>123456</code> lalu klik tombol masuk.<br>
-            <strong>Login Pengajar:</strong> Username <code>ustadz1</code> | PIN <code>654321</code>
+            <strong>Contoh Akun Uji Coba (Beda Kelas):</strong><br>
+            • Santri Kelas 1: Username <code>rayyan</code> | PIN <code>1111</code><br>
+            • Santri Kelas 2: Username <code>aisyah</code> | PIN <code>2222</code><br>
+            • Pengajar (Semua Kelas): Username <code>ustadz1</code> | PIN <code>654321</code>
           </div>
         </div>
       </div>
@@ -611,21 +609,21 @@
       <div id="lmsDashboardBox" class="dash-box">
         <div class="dash-header">
           <div>
-            <span id="dashBadgePeran" class="badge-pill">SANTRI</span>
-            <h3 id="dashJudulNama" style="font-size:1.25rem; margin-top:4px;">Selamat Datang di Ruang Muroja'ah</h3>
-            <p id="dashSubInfo" style="font-size:0.85rem; opacity:0.9;">Pilih kelasmu di bawah ini untuk melihat materi yang dipelajari kemarin.</p>
+            <span id="dashBadgePeran" class="badge-pill">SANTRI • KELAS 1</span>
+            <h3 id="dashJudulNama" style="font-size:1.25rem; margin-top:4px;">Assalamu'alaikum</h3>
+            <p id="dashSubInfo" style="font-size:0.85rem; opacity:0.9;">Menampilkan materi pelajaran pertemuan sebelumnya dan game edukasi untuk kelasmu.</p>
           </div>
           <button class="btn btn-white" style="padding:8px 16px; font-size:0.84rem;" onclick="keluarLMS()">Keluar</button>
         </div>
 
         <div style="padding:24px; background:var(--bg-soft);">
-          <!-- PANEL KHUSUS PENGAJAR (MUNCUL JIKA LOGIN SEBAGAI USTADZ) -->
+          <!-- PANEL KHUSUS PENGAJAR -->
           <div id="panelUstadzContainer" style="display:none; margin-bottom:24px;">
             <div class="card" style="border-left:5px solid var(--accent);">
-              <h3>Panel Ustadz / Ustadzah — Kelola Materi Muroja'ah</h3>
-              <p style="margin:8px 0 14px;">Tambahkan ringkasan pelajaran hari ini melalui Google Sheets / Form terhubung agar santri dapat mempelajarinya kembali di rumah.</p>
+              <h3>Panel Ustadz / Ustadzah — Kelola Materi & Akun</h3>
+              <p style="margin:8px 0 14px;">Sebagai pengajar, Anda dapat memantau materi seluruh kelas (Kelas 1–4) dan menambahkan ringkasan pelajaran baru.</p>
               <div style="display:flex; flex-wrap:wrap; gap:10px;">
-                <a id="btnFormMateriUstadz" href="#" target="_blank" class="btn btn-accent">+ Input Materi Pelajaran Hari Ini</a>
+                <a id="btnFormMateriUstadz" href="#" target="_blank" class="btn btn-accent">+ Input Materi Pelajaran Baru</a>
                 <a id="btnDriveMateriUstadz" href="#" target="_blank" class="btn btn-primary">Buka Bank Materi & Silabus</a>
               </div>
             </div>
@@ -634,29 +632,26 @@
           <!-- BAGIAN 1: REKAP MATERI PELAJARAN HARI SEBELUMNYA -->
           <div style="margin-bottom:32px;">
             <h3 style="font-size:1.25rem; color:var(--primary-dark); margin-bottom:6px;">📚 Ulang Pelajaran Sebelumnya (Muroja'ah)</h3>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">Klik tombol kelas untuk menyaring catatan materi yang sudah dipelajari pada pertemuan lalu:</p>
+            <p id="deskripsiFilterMateri" style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">Catatan pelajaran pertemuan lalu khusus untuk kelasmu:</p>
 
-            <div class="filter-kelas-bar">
+            <!-- Bar Filter hanya muncul untuk Pengajar; untuk Santri disembunyikan agar terkunci di kelasnya -->
+            <div class="filter-kelas-bar" id="barFilterKelas">
               <button class="filter-btn active" onclick="filterMateri('Semua', this)">Semua Kelas</button>
-              <button class="filter-btn" onclick="filterMateri('Kelas 1', this)">Kelas 1 (SD)</button>
-              <button class="filter-btn" onclick="filterMateri('Kelas 2', this)">Kelas 2 (SMP & SD)</button>
+              <button class="filter-btn" onclick="filterMateri('Kelas 1', this)">Kelas 1</button>
+              <button class="filter-btn" onclick="filterMateri('Kelas 2', this)">Kelas 2</button>
               <button class="filter-btn" onclick="filterMateri('Kelas 3', this)">Kelas 3</button>
               <button class="filter-btn" onclick="filterMateri('Kelas 4', this)">Kelas 4</button>
             </div>
 
-            <div id="daftarMateriMurojaah">
-              <!-- Diisi otomatis dari PENGATURAN_TPQ.materiMurojaah -->
-            </div>
+            <div id="daftarMateriMurojaah"></div>
           </div>
 
           <!-- BAGIAN 2: ZONA GAME PELAJARAN UNIK -->
           <div>
             <h3 style="font-size:1.25rem; color:var(--accent-hover); margin-bottom:6px;">🎮 Zona Game Pelajaran Islami</h3>
-            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">Mainkan game interaktif di bawah ini untuk melatih ingatan huruf hijaiyah, tajwid, dan hafalan surat sambil bermain:</p>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">Game interaktif sesuai jenjang kelasmu untuk melatih pemahaman sambil bermain:</p>
 
-            <div class="grid-3" id="daftarGameEdukasi">
-              <!-- Diisi otomatis dari PENGATURAN_TPQ.daftarGame -->
-            </div>
+            <div class="grid-3" id="daftarGameEdukasi"></div>
           </div>
         </div>
       </div>
@@ -669,7 +664,7 @@
       <div class="section-header">
         <span class="section-badge">Hubungi Kami</span>
         <h2>Alamat & Layanan Informasi</h2>
-        <p>Silakan menghubungi pengurus TPQ Darul Abror untuk informasi pendaftaran maupun akses pembelajaran.</p>
+        <p>Silakan menghubungi pengurus TPQ Darul Abror untuk informasi pendaftaran maupun pembuatan akun belajar.</p>
       </div>
 
       <div class="grid-2">
@@ -705,7 +700,7 @@
     <div class="footer-inner">
       <div>
         <h3 style="color:#FFF; font-size:1.1rem; margin-bottom:8px;">TPQ Darul Abror</h3>
-        <p>Lembaga pendidikan Al-Qur'an nonformal dengan 4 kelas belajar aktif dan portal muroja'ah digital untuk santri SD & SMP.</p>
+        <p>Lembaga pendidikan Al-Qur'an nonformal dengan 4 kelas belajar aktif dan portal muroja'ah digital khusus per kelas untuk santri SD & SMP.</p>
       </div>
       <div>
         <h4 style="color:#FFF; margin-bottom:8px;">Menu Utama</h4>
@@ -737,18 +732,32 @@
       alamatLengkap: "Jl. Masjid Darul Abror, Kec. Tembarak, Kab. Temanggung, Jawa Tengah",
       linkEmbedMaps: "https://www.google.com/maps?q=Tembarak+Temanggung&output=embed",
 
-      // PIN Akses LMS untuk Santri/Wali & Pengajar
-      pinSantri: "123456",
-      pinPengajar: "654321",
+      // Opsional: URL Google Apps Script jika data ditarik dari Google Sheets
+      apiGoogleSheetsLMS: "",
 
-      // Opsional: Tempel URL Web App Google Apps Script jika materi ditarik otomatis dari Google Sheets
-      apiGoogleSheetsMateri: "",
-
-      // Link Form Input Materi Ustadz & Bank Materi Drive
       linkFormInputMateri: "https://docs.google.com/forms",
       linkFolderMateri: "https://drive.google.com",
 
-      // 1. PENGATURAN 4 KELAS (Silakan sesuaikan deskripsi Kelas 3 & 4 kapan saja)
+      // -----------------------------------------------------------------------
+      // A. CARA MENAMBAH AKUN SANTRI (Setiap santri dikunci sesuai kelasnya)
+      // Cukup copy 1 baris { username: "...", pin: "...", nama: "...", kelas: "..." },
+      // -----------------------------------------------------------------------
+      AKUN_SANTRI: [
+        { username: "rayyan", pin: "1111", nama: "Muhammad Rayyan", kelas: "Kelas 1" },
+        { username: "aisyah", pin: "2222", nama: "Aisyah Putri", kelas: "Kelas 2" },
+        { username: "fauzan", pin: "3333", nama: "Ahmad Fauzan", kelas: "Kelas 3" },
+        { username: "zahra",  pin: "4444", nama: "Fatimah Zahra", kelas: "Kelas 4" }
+      ],
+
+      // -----------------------------------------------------------------------
+      // B. CARA MENAMBAH AKUN PENGAJAR (Ustadz/Ustadzah bisa akses semua kelas)
+      // -----------------------------------------------------------------------
+      AKUN_PENGAJAR: [
+        { username: "ustadz1", pin: "654321", nama: "Ustadz H. Ahmad Muzakki" },
+        { username: "ustadzah1", pin: "654321", nama: "Ustadzah Siti Nurjanah, S.Pd.I" }
+      ],
+
+      // C. PENGATURAN 4 KELAS
       daftarKelas: [
         {
           kode: "١",
@@ -776,7 +785,7 @@
         }
       ],
 
-      // 2. DAFTAR USTADZ & USTADZAH
+      // D. DAFTAR USTADZ & USTADZAH (Tampil di halaman Profil)
       daftarPengajar: [
         { nama: "Ustadz H. Ahmad Muzakki", peran: "Pengampu Kelas & Al-Qur'an", inisial: "AM" },
         { nama: "Ustadzah Siti Nurjanah, S.Pd.I", peran: "Pengampu Kelas & Tajwid", inisial: "SN" },
@@ -784,8 +793,7 @@
         { nama: "Ustadz Muhammad Ilyas", peran: "Pengampu Tahfidz & Ibadah", inisial: "MI" }
       ],
 
-      // 3. MATERI PELAJARAN HARI SEBELUMNYA (MUROJA'AH DI RUMAH)
-      // Admin bisa menambah/mengedit daftar materi di bawah ini setiap hari/pekan:
+      // E. MATERI PELAJARAN HARI SEBELUMNYA (Otomatis difilter per kelas santri)
       materiMurojaah: [
         {
           kelas: "Kelas 1",
@@ -821,35 +829,48 @@
         }
       ],
 
-      // 4. LINK GAME PELAJARAN UNIK (SILAKAN TEMPEL LINK GAME WORDWALL / EDUCAPLAY / GITHUB ANDA DI SINI)
+      // F. LINK GAME PELAJARAN UNIK (Isi properti 'kelas' agar tampil sesuai kelas santri, atau 'Semua' jika untuk semua kelas)
       daftarGame: [
         {
-          ikon: "🧩",
-          judul: "Tebak Hukum Tajwid Kilat",
-          target: "Cocok untuk Kelas 2, 3 & 4",
-          deskripsi: "Game interaktif mencocokkan potongan ayat Al-Qur'an dengan hukum bacaan Nun Sukun & Mim Sukun.",
-          linkGame: "https://wordwall.net/id" // Ganti dengan link game spesifik Anda
-        },
-        {
+          kelas: "Kelas 1",
           ikon: "🔤",
           judul: "Petualangan Huruf Hijaiyah",
-          target: "Cocok untuk Kelas 1 (SD)",
           deskripsi: "Permainan tebak bentuk huruf hijaiyah sambung dan harakat dasar dengan skor langsung.",
-          linkGame: "https://wordwall.net/id" // Ganti dengan link game spesifik Anda
+          linkGame: "https://wordwall.net/id"
         },
         {
+          kelas: "Kelas 2",
+          ikon: "🧩",
+          judul: "Tebak Hukum Tajwid Kilat",
+          deskripsi: "Game interaktif mencocokkan potongan ayat Al-Qur'an dengan hukum bacaan Nun Sukun & Tanwin.",
+          linkGame: "https://wordwall.net/id"
+        },
+        {
+          kelas: "Kelas 3",
+          ikon: "🕌",
+          judul: "Kuis Urutan Gerakan & Bacaan Shalat",
+          deskripsi: "Susun urutan rukun dan bacaan shalat fardhu secara tepat sebelum waktu habis.",
+          linkGame: "https://wordwall.net/id"
+        },
+        {
+          kelas: "Kelas 4",
           ikon: "📖",
+          judul: "Tantangan Hukum Mim Sukun & Waqaf",
+          deskripsi: "Uji ketelitian membaca tanda waqaf dan hukum bacaan Mim Sukun dalam ayat Al-Qur'an.",
+          linkGame: "https://wordwall.net/id"
+        },
+        {
+          kelas: "Semua",
+          ikon: "🌟",
           judul: "Sambung Ayat Juz 'Amma",
-          target: "Semua Kelas (1–4)",
           deskripsi: "Uji ingatan hafalan surat-surat pendek dengan menyusun urutan ayat yang teracak.",
-          linkGame: "https://wordwall.net/id" // Ganti dengan link game spesifik Anda
+          linkGame: "https://wordwall.net/id"
         }
       ]
     };
     // =========================================================================
 
     document.addEventListener("DOMContentLoaded", () => {
-      // Set Identitas & Kontak
       document.getElementById("navNamaTPQ").innerText = PENGATURAN_TPQ.namaLembaga;
       document.getElementById("teksAlamatTPQ").innerText = PENGATURAN_TPQ.alamatLengkap;
       document.getElementById("teksNomorWA").innerText = PENGATURAN_TPQ.nomorWATampil;
@@ -860,7 +881,7 @@
       const waBase = `https://wa.me/${PENGATURAN_TPQ.nomorWhatsApp}`;
       document.getElementById("waFloatingBtn").href = `${waBase}?text=Assalamu'alaikum%20Admin%20${encodeURIComponent(PENGATURAN_TPQ.namaLembaga)},%20saya%20ingin%20bertanya%20informasi%20mengaji.`;
       document.getElementById("btnKontakWA").href = `${waBase}?text=Assalamu'alaikum%20Admin%20${encodeURIComponent(PENGATURAN_TPQ.namaLembaga)}.`;
-      document.getElementById("linkLupaPin").href = `${waBase}?text=Assalamu'alaikum%20Admin,%20mohon%20informasi%20PIN%20akses%20Ruang%20Muroja'ah%20TPQ.`;
+      document.getElementById("linkLupaPin").href = `${waBase}?text=Assalamu'alaikum%20Admin,%20mohon%20informasi%20Username%20dan%20PIN%20LMS%20santri.`;
 
       // Render 4 Kartu Kelas di Beranda
       document.getElementById("gridKartuKelasBeranda").innerHTML = PENGATURAN_TPQ.daftarKelas.map(k => `
@@ -893,13 +914,8 @@
           <p style="font-size:0.84rem; color:var(--text-muted);">${p.peran}</p>
         </div>
       `).join("");
-
-      // Render Materi Muroja'ah & Game Edukasi
-      renderMateriMurojaah("Semua");
-      renderGameEdukasi();
     });
 
-    // Navigasi Halaman SPA
     function bukaHalaman(idHalaman) {
       document.querySelectorAll(".page-section").forEach(sec => sec.classList.remove("active"));
       document.getElementById(`page-${idHalaman}`).classList.add("active");
@@ -921,7 +937,6 @@
       btn.parentElement.classList.toggle("open");
     }
 
-    // Kirim Form PSB ke WhatsApp Admin
     function kirimPSBWhatsApp(e) {
       e.preventDefault();
       const nama = document.getElementById("psbNama").value.trim();
@@ -930,12 +945,12 @@
       const wali = document.getElementById("psbWali").value.trim();
       const alamat = document.getElementById("psbAlamat").value.trim();
 
-      const pesan = `Assalamu'alaikum Admin ${PENGATURAN_TPQ.namaLembaga},%0A%0ASaya ingin mendaftarkan santri baru:%0A• *Nama Santri:* ${encodeURIComponent(nama)}%0A• *Jenjang/Kelas:* ${encodeURIComponent(usia)}%0A• *Kemampuan Mengaji:* ${encodeURIComponent(program)}%0A• *Nama Wali:* ${encodeURIComponent(wali)}%0A• *Alamat:* ${encodeURIComponent(alamat)}%0A%0AMohon informasi pemetaan kelasnya. Terima kasih.`;
+      const pesan = `Assalamu'alaikum Admin ${PENGATURAN_TPQ.namaLembaga},%0A%0ASaya ingin mendaftarkan santri baru:%0A• *Nama Santri:* ${encodeURIComponent(nama)}%0A• *Jenjang/Kelas:* ${encodeURIComponent(usia)}%0A• *Kemampuan Mengaji:* ${encodeURIComponent(program)}%0A• *Nama Wali:* ${encodeURIComponent(wali)}%0A• *Alamat:* ${encodeURIComponent(alamat)}%0A%0AMohon informasi pemetaan kelas & pembuatan akun LMS-nya. Terima kasih.`;
 
       window.open(`https://wa.me/${PENGATURAN_TPQ.nomorWhatsApp}?text=${pesan}`, "_blank");
     }
 
-    // Logika Portal LMS Muroja'ah
+    // Logika Portal LMS Terkunci Per Kelas
     let peranAktif = "Santri";
 
     function pilihPeran(peran, el) {
@@ -948,64 +963,71 @@
       const inp = document.getElementById("inputUserLMS");
       if (peran === "Ustadz/Ustadzah") {
         lbl.innerText = "Username Pengajar";
-        inp.value = "";
         inp.placeholder = "Contoh: ustadz1";
       } else {
-        lbl.innerText = "Nama Santri / Kode Kelas";
-        inp.value = "santri";
-        inp.placeholder = "Contoh: santri";
+        lbl.innerText = "Username / NIS Santri";
+        inp.placeholder = "Contoh: rayyan atau aisyah";
       }
     }
 
     async function prosesLoginLMS(e) {
       e.preventDefault();
-      const user = document.getElementById("inputUserLMS").value.trim();
+      const user = document.getElementById("inputUserLMS").value.trim().toLowerCase();
       const pin = document.getElementById("inputPinLMS").value.trim();
       const errBox = document.getElementById("lmsError");
 
       errBox.style.display = "none";
 
       if (peranAktif === "Ustadz/Ustadzah") {
-        if (pin !== PENGATURAN_TPQ.pinPengajar) {
-          errBox.innerText = "PIN Pengajar tidak sesuai. Silakan periksa kembali.";
+        const pengajar = PENGATURAN_TPQ.AKUN_PENGAJAR.find(
+          u => u.username.toLowerCase() === user && u.pin === pin
+        );
+        if (!pengajar) {
+          errBox.innerText = "Username atau PIN Pengajar tidak cocok.";
           errBox.style.display = "block";
           return;
         }
+
+        // Pengajar dapat melihat semua kelas
         document.getElementById("panelUstadzContainer").style.display = "block";
-        document.getElementById("dashJudulNama").innerText = `Assalamu'alaikum, ${user || "Ustadz/Ustadzah"}`;
+        document.getElementById("barFilterKelas").style.display = "flex";
+        document.getElementById("dashBadgePeran").innerText = "USTADZ / USTADZAH • SEMUA KELAS";
+        document.getElementById("dashJudulNama").innerText = `Assalamu'alaikum, ${pengajar.nama}`;
+        document.getElementById("deskripsiFilterMateri").innerText = "Pilih tombol kelas di bawah ini untuk memantau catatan materi tiap kelas:";
+
+        renderMateriMurojaah("Semua");
+        renderGameEdukasi("Semua");
       } else {
-        if (pin !== PENGATURAN_TPQ.pinSantri) {
-          errBox.innerText = "PIN Akses Belajar salah. Gunakan PIN 123456 atau hubungi Admin TPQ.";
+        const santri = PENGATURAN_TPQ.AKUN_SANTRI.find(
+          s => s.username.toLowerCase() === user && s.pin === pin
+        );
+        if (!santri) {
+          errBox.innerText = "Username atau PIN Santri tidak sesuai. Silakan periksa kembali atau hubungi Admin TPQ.";
           errBox.style.display = "block";
           return;
         }
+
+        // Santri & Wali Santri dikunci hanya bisa melihat materi & game kelasnya sendiri
+        const sapaan = peranAktif === "Wali Santri" ? `Wali dari Ananda ${santri.nama}` : `Ananda ${santri.nama}`;
         document.getElementById("panelUstadzContainer").style.display = "none";
-        document.getElementById("dashJudulNama").innerText = `Assalamu'alaikum, ${user !== "santri" ? user : "Santri TPQ Darul Abror"}`;
+        document.getElementById("barFilterKelas").style.display = "none";
+        document.getElementById("dashBadgePeran").innerText = `${peranAktif.toUpperCase()} • ${santri.kelas.toUpperCase()}`;
+        document.getElementById("dashJudulNama").innerText = `Assalamu'alaikum, ${sapaan}`;
+        document.getElementById("deskripsiFilterMateri").innerText = `Catatan pelajaran pertemuan lalu khusus untuk ${santri.kelas}:`;
+
+        renderMateriMurojaah(santri.kelas);
+        renderGameEdukasi(santri.kelas);
       }
 
       document.getElementById("lmsLoginBox").style.display = "none";
       document.getElementById("lmsDashboardBox").style.display = "block";
-      document.getElementById("dashBadgePeran").innerText = peranAktif.toUpperCase();
-
-      // Jika API Google Sheets diisi, tarik materi terbaru dari Sheets
-      if (PENGATURAN_TPQ.apiGoogleSheetsMateri !== "") {
-        try {
-          const res = await fetch(PENGATURAN_TPQ.apiGoogleSheetsMateri);
-          const json = await res.json();
-          if (Array.isArray(json.materi) && json.materi.length > 0) {
-            PENGATURAN_TPQ.materiMurojaah = json.materi;
-            renderMateriMurojaah("Semua");
-          }
-        } catch (err) {
-          console.log("Menggunakan data materi lokal.");
-        }
-      }
     }
 
     function filterMateri(kelasDipilih, btn) {
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderMateriMurojaah(kelasDipilih);
+      renderGameEdukasi(kelasDipilih);
     }
 
     function renderMateriMurojaah(filterKelas) {
@@ -1035,13 +1057,17 @@
       `).join("");
     }
 
-    function renderGameEdukasi() {
+    function renderGameEdukasi(filterKelas) {
       const container = document.getElementById("daftarGameEdukasi");
-      container.innerHTML = PENGATURAN_TPQ.daftarGame.map(g => `
+      const gameTampil = filterKelas === "Semua"
+        ? PENGATURAN_TPQ.daftarGame
+        : PENGATURAN_TPQ.daftarGame.filter(g => g.kelas === filterKelas || g.kelas === "Semua");
+
+      container.innerHTML = gameTampil.map(g => `
         <div class="game-card">
           <div>
             <div style="font-size:2rem; margin-bottom:8px;">${g.ikon}</div>
-            <span class="badge-pill" style="margin-bottom:8px; display:inline-block;">${g.target}</span>
+            <span class="badge-pill" style="margin-bottom:8px; display:inline-block;">${g.kelas === 'Semua' ? 'Semua Kelas' : g.kelas}</span>
             <h4 style="font-size:1.05rem; color:#78350F; margin-bottom:6px;">${g.judul}</h4>
             <p style="font-size:0.86rem; color:#92400E; margin-bottom:16px;">${g.deskripsi}</p>
           </div>
